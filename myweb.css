@@ -59,17 +59,19 @@ section{
 }
 
 /* ===== CONTACT BUTTON ===== */
-.menu a.contact{
+.contactbutt a.contact{
     background-color: #fff7ae;
     color: black;
-    font-size: 18px;
+    font-size: 65px;
     font-weight: bolder;
-    padding: 0 40px;
-    margin: 8px 0 8px 15px;
-    border-radius: 20px;
+    padding: 0 60px;
+    border-radius: 70px;
+    position: absolute;
+    top: 400px;
+    left: 100px;
 }
 
-.menu a.contact:hover{
+.contactbutt a.contact:hover{
     background-color: #b5ad62;
 }
 
@@ -152,6 +154,18 @@ section{
     
     
 }
+.hero{
+    position: relative;
+    min-height: 100vh;
+    padding: 80px 10%;
+    overflow: hidden;
+    background-image: url("club penguin.jpe");
+    background-size: cover;        /* pupunuin ang buong section */
+    background-position: center;   /* nasa gitna ang picture */
+    background-repeat: no-repeat;  /* hindi uulit-ulitin */
+}
+
+    
 
 /* ===== ABOUT / CREDENTIALS / CONTACT ===== */
 .about{
@@ -175,62 +189,245 @@ section{
     background-color: black;
 }
 
-/* ===== RESPONSIVE: TABLET ===== */
-@media screen and (max-width: 1024px){
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+/* =====================================
+   IPAD PRO / SMALL LAPTOP
+   1024px - 1199px
+===================================== */
+@media screen and (max-width: 1199px) {
+
     .hero,
     .about,
     .credential,
     .credentials,
-    .contact-section{
+    .contact-section {
         padding: 60px 6%;
+    }
+
+    .homephoto {
+        width: 650px;
+        height: auto;
     }
 }
 
-/* ===== RESPONSIVE: PHONE ===== */
-@media screen and (max-width: 700px){
+/* =====================================
+   SURFACE PRO / TABLET
+   769px - 1024px
+===================================== */
+@media screen and (max-width: 1024px) {
 
-    .topbar{
+    .contactbutt a.contact {
+        font-size: 30px;
+        padding: 10px 30px;
+        border-radius: 40px;
+    }
+
+    .nameonly {
+        font-size: 100px;
+    }
+
+    .homephoto {
+        width: 600px;
+        height: auto;
+    }
+}
+
+/* =====================================
+   IPAD MINI / TABLET
+   601px - 768px
+===================================== */
+@media screen and (max-width: 768px) {
+
+    .burger {
+        display: flex;
         flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        padding: 12px;
+        cursor: pointer;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .burger span {
+        display: block;
+        width: 28px;
+        height: 3px;
+        background: black;
+        border-radius: 2px;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .burger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .burger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .topbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
         align-items: center;
         padding: 0 10px;
     }
-    .menu{
-        flex-wrap: wrap;
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        padding-top: 80px;
+        background-color: #FFB6EB;
+        box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+    }
+
+    .menu.open {
+        transform: translateX(0);
+    }
+
+    .close-btn {
+        display: none;
+    }
+
+    .menu a {
         justify-content: center;
+        padding: 14px;
+        font-size: 16px;
     }
+}
 
-    .menu a{
-        padding: 12px 14px;
-    }
+/* =====================================
+   LARGE PHONES
+   481px - 600px
+===================================== */
+@media screen and (max-width: 600px) {
 
-    .menu a.contact{
-        padding: 8px 20px;
-        margin: 8px;
-    }
-
-    .hero{
+    .hero {
         display: flex;
         flex-direction: column;
         align-items: center;
         padding: 40px 5% 0;
     }
 
-    .nameonly{
+    .nameonly {
         position: relative;
         top: auto;
         left: auto;
         text-align: center;
+        font-size: clamp(45px, 12vw, 70px);
         -webkit-text-stroke: 2px white;
     }
 
-    .homephoto{
+    .homephoto {
         position: relative;
+        top: auto;
         left: auto;
         transform: none;
-        margin-top: auto;   /* itutulak sa baba ng hero */
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        margin-top: 20px;
     }
 
-    .nickname::after{
+    .nickname::after {
         -webkit-text-stroke: 2px white;
+    }
+
+    .contactbutt a.contact {
+        position: relative;
+        top: auto;
+        left: auto;
+        font-size: 22px;
+        padding: 8px 20px;
+        margin: 8px;
+    }
+
+    .hero,
+    .about,
+    .credential,
+    .credentials,
+    .contact-section {
+        padding: 40px 5%;
+    }
+}
+
+/* =====================================
+   STANDARD PHONES
+   376px - 480px
+===================================== */
+@media screen and (max-width: 480px) {
+
+    .nameonly {
+        font-size: 55px;
+    }
+
+    .homephoto {
+        max-width: 380px;
+    }
+
+    .menu {
+        width: 80%;
+    }
+
+    .menu a {
+        font-size: 15px;
+    }
+
+    .contactbutt a.contact {
+        font-size: 18px;
+        padding: 8px 18px;
+    }
+
+    .hero,
+    .about,
+    .credential,
+    .credentials,
+    .contact-section {
+        padding: 30px 5%;
+    }
+}
+
+/* =====================================
+   SMALL PHONES
+   320px - 375px
+===================================== */
+@media screen and (max-width: 375px) {
+
+    .nameonly {
+        font-size: 40px;
+    }
+
+    .homephoto {
+        max-width: 320px;
+    }
+
+    .burger {
+        padding: 8px;
+    }
+
+    .burger span {
+        width: 24px;
+    }
+
+    .contactbutt a.contact {
+        font-size: 16px;
+        padding: 7px 15px;
     }
 }
