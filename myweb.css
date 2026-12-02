@@ -1,3 +1,7 @@
+:root{
+    --u: calc(100vw / 1536);
+}
+
 /* ===== BASE NG PAGE ===== */
 *{
     box-sizing: border-box;   /* para hindi lumaki ang mga element dahil sa padding */
@@ -58,6 +62,38 @@ section{
     color: black;
 }
 
+/* ===== BURGER (nakatago sa desktop) ===== */
+.burger{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.burger span{
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: black;
+    border-radius: 5px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Nagiging X kapag bukas */
+.burger.active span:nth-child(1){
+    transform: translateY(8px) rotate(45deg);
+}
+.burger.active span:nth-child(2){
+    opacity: 0;
+}
+.burger.active span:nth-child(3){
+    transform: translateY(-8px) rotate(-45deg);
+}
+
 /* ===== CONTACT BUTTON ===== */
 .contactbutt a.contact{
     background-color: #fff7ae;
@@ -95,7 +131,10 @@ section{
     min-height: 100vh;
     padding: 80px 10%;
     overflow: hidden;   /* para walang sideways scroll */
-    background: linear-gradient(to top, #a64676, #2F3D46 20%);
+    background-image: url("club penguin.jpe");
+    background-size: cover;        /* pupunuin ang buong section */
+    background-position: center;   /* nasa gitna ang picture */
+    background-repeat: no-repeat;  /* hindi uulit-ulitin */
 }
 
 /* Pangalan (outline) */
@@ -114,7 +153,7 @@ section{
 /* Gege (puti + outline) */
 .nickname{
     position: absolute;
-    bottom: 30%;
+    bottom: 10%;
     right: 5%;
     margin: 0;
     font-size: clamp(60px, 12vw, 150px);
@@ -127,11 +166,10 @@ section{
 .nickname::after{
     content: "Gege";
     position: absolute;
-    left: -8px;
-    top: -10px;
+    left: -5px;
+    top: -20px;
     color: transparent;
     -webkit-text-stroke: 3px white;
-    
 }
 
 /* Gege (dilaw) */
@@ -151,27 +189,19 @@ section{
 .homephoto{
     width: 500px;
     height: auto;
-    
-    
-}
-.hero{
-    position: relative;
-    min-height: 100vh;
-    padding: 80px 10%;
-    overflow: hidden;
-    background-image: url("club penguin.jpe");
-    background-size: cover;        /* pupunuin ang buong section */
-    background-position: center;   /* nasa gitna ang picture */
-    background-repeat: no-repeat;  /* hindi uulit-ulitin */
 }
 
-    
+.photo-wrap{
+    display: flex;
+    justify-content: center;
+}
 
 /* ===== ABOUT / CREDENTIALS / CONTACT ===== */
 .about{
     padding: 80px 10%;
     background: linear-gradient(to top, #FFB6EB 70%, #a64676);
 }
+
 .credential,
 .credentials{
     padding: 80px 10%;
@@ -189,144 +219,119 @@ section{
     background-color: black;
 }
 
-/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 
-/* =====================================
-   IPAD PRO / SMALL LAPTOP
-   1024px - 1199px
-===================================== */
-@media screen and (max-width: 1199px) {
+/* =====================================================
+   DESKTOP (1033px pataas, kasama ang zoom out hanggang 6144px+)
+   DITO MO I-EDIT ANG MGA ELEMENTS. Palitan lang ang numero.
+   Ang numero ay sukat sa px kapag 1536px ang lapad ng screen.
+===================================================== */
+@media screen and (min-width: 1033px){
+
+    /* --- Taas ng mga section --- */
+    section,
+    .hero{
+        min-height: 100vh;
+    }
+
+    /* --- Navbar --- */
+    .topbar{
+        padding: calc(var(--u) * 5);
+    }
+
+    .logo{
+        font-size: calc(var(--u) * 30);
+        padding: calc(var(--u) * 15) calc(var(--u) * 20);
+    }
+
+    .menu a{
+        font-size: calc(var(--u) * 20);
+        padding: 0 calc(var(--u) * 20);
+    }
+
+    /* --- Padding ng mga section --- */
+    .hero,
+    .about,
+    .credential,
+    .credentials,
+    .contact-section{
+        padding: calc(var(--u) * 60) 6%;
+    }
+
+    /* --- Pangalan --- */
+    .nameonly{
+        font-size: calc(var(--u) * 140);
+        -webkit-text-stroke: calc(var(--u) * 3) white;
+        top: 12%;      /* taas/baba */
+        left: 6%;      /* kaliwa/kanan */
+    }
+
+    /* --- Gege (puti + outline) --- */
+    .nickname{
+        font-size: calc(var(--u) * 100);
+        bottom: 10%;
+        right: 5%;
+    }
+
+    .nickname::after{
+        left: calc(var(--u) * -5);
+        top: calc(var(--u) * -30);
+        -webkit-text-stroke: calc(var(--u) * 3) white;
+    }
+
+    /* --- Gege (dilaw) --- */
+    .nicknsolidcolor{
+        font-size: calc(var(--u) * 150);
+        bottom: 20%;
+        right: 5%;
+    }
+
+    /* --- Photo --- */
+    .homephoto{
+        width: calc(var(--u) * 650);
+    }
+
+    /* --- Contact button --- */
+    .contactbutt a.contact{
+        font-size: calc(var(--u) * 40);
+        padding: calc(var(--u) * 10) calc(var(--u) * 30);
+        border-radius: calc(var(--u) * 40);
+        top: 50%;                       /* taas/baba */
+        left: calc(var(--u) * 100);     /* kaliwa/kanan */
+        z-index: 5;
+    }
+}
+
+
+/* =====================================================
+   iPAD PRO (1032px pababazxzx)
+===================================================== */
+@media screen and (max-width: 1032px){
+
+    .topbar{
+        align-items: center;
+    }
+
+    .menu a{
+        justify-content: center;
+        padding: 18px;
+    }
+
+    /* Hero */
+    .hero{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
 
     .hero,
     .about,
     .credential,
     .credentials,
-    .contact-section {
-        padding: 60px 6%;
+    .contact-section{
+        padding: 40px 5%;
     }
 
-    .homephoto {
-        width: 650px;
-        height: auto;
-    }
-}
-
-/* =====================================
-   SURFACE PRO / TABLET
-   769px - 1024px
-===================================== */
-@media screen and (max-width: 1024px) {
-
-    .contactbutt a.contact {
-        font-size: 30px;
-        padding: 10px 30px;
-        border-radius: 40px;
-    }
-
-    .nameonly {
-        font-size: 100px;
-    }
-
-    .homephoto {
-        width: 600px;
-        height: auto;
-    }
-}
-
-/* =====================================
-   IPAD MINI / TABLET
-   601px - 768px
-===================================== */
-@media screen and (max-width: 768px) {
-
-    .burger {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        background: none;
-        border: none;
-        padding: 12px;
-        cursor: pointer;
-        position: relative;
-        z-index: 1001;
-    }
-
-    .burger span {
-        display: block;
-        width: 28px;
-        height: 3px;
-        background: black;
-        border-radius: 2px;
-        transition: transform 0.3s, opacity 0.3s;
-    }
-
-    .burger.active span:nth-child(1) {
-        transform: translateY(8px) rotate(45deg);
-    }
-
-    .burger.active span:nth-child(2) {
-        opacity: 0;
-    }
-
-    .burger.active span:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
-    }
-
-    .topbar {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 10px;
-    }
-
-    .menu {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 0;
-        right: 0;
-        width: 70%;
-        max-width: 300px;
-        height: 100vh;
-        padding-top: 80px;
-        background-color: #FFB6EB;
-        box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-        z-index: 1000;
-    }
-
-    .menu.open {
-        transform: translateX(0);
-    }
-
-    .close-btn {
-        display: none;
-    }
-
-    .menu a {
-        justify-content: center;
-        padding: 14px;
-        font-size: 16px;
-    }
-}
-
-/* =====================================
-   LARGE PHONES
-   481px - 600px
-===================================== */
-@media screen and (max-width: 600px) {
-
-    .hero {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 40px 5% 0;
-    }
-
-    .nameonly {
+    .nameonly{
         position: relative;
         top: auto;
         left: auto;
@@ -335,9 +340,9 @@ section{
         -webkit-text-stroke: 2px white;
     }
 
-    .homephoto {
+    .homephoto{
         position: relative;
-        top: auto;
+        top: 40px;
         left: auto;
         transform: none;
         width: 100%;
@@ -346,88 +351,104 @@ section{
         margin-top: 20px;
     }
 
-    .nickname::after {
-        -webkit-text-stroke: 2px white;
-    }
-
-    .contactbutt a.contact {
+    .contactbutt a.contact{
         position: relative;
-        top: auto;
-        left: auto;
-        font-size: 22px;
+        top: 10px;
+        left: 105px;
+        font-size: 25px;
         padding: 8px 20px;
         margin: 8px;
     }
+}
 
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section {
-        padding: 40px 5%;
+
+/* =====================================================
+   TABLET AT PHONE (768px pababa)
+   Burger + slide-in menu
+===================================================== */
+@media screen and (max-width: 768px){
+
+    /* Burger */
+    .burger{
+        display: flex;
+        position: relative;
+        z-index: 1001;
+    }
+
+    /* Menu: nakatago sa kanan, nagsi-slide papasok */
+    .menu{
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 70%;
+        height: 100vh;
+        padding-top: 80px;
+        background-color: #FFB6EB;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+    }
+
+    .menu.open{
+        transform: translateX(0);
     }
 }
 
-/* =====================================
-   STANDARD PHONES
-   376px - 480px
-===================================== */
-@media screen and (max-width: 480px) {
 
-    .nameonly {
+/* =====================================================
+   STANDARD PHONES (480px pababa)
+===================================================== */
+@media screen and (max-width: 480px){
+
+    .nameonly{
         font-size: 55px;
     }
 
-    .homephoto {
+    .homephoto{
         max-width: 380px;
     }
 
-    .menu {
+    .menu{
         width: 80%;
     }
 
-    .menu a {
+    .menu a{
         font-size: 15px;
     }
 
-    .contactbutt a.contact {
-        font-size: 18px;
-        padding: 8px 18px;
+    .contactbutt a.contact{
+        font-size: 20px;
+        padding: 3px 10px;
+        top: 20px;
+        left: 26%;
     }
 
     .hero,
     .about,
     .credential,
     .credentials,
-    .contact-section {
+    .contact-section{
         padding: 30px 5%;
     }
 }
 
-/* =====================================
-   SMALL PHONES
-   320px - 375px
-===================================== */
-@media screen and (max-width: 375px) {
 
-    .nameonly {
-        font-size: 40px;
+/* =====================================================
+   SMALL PHONES (375px pababa)
+===================================================== */
+@media screen and (max-width: 375px){
+
+    .nameonly{
+        font-size: 50px;
     }
 
-    .homephoto {
-        max-width: 320px;
+    .homephoto{
+        top: 30px;
     }
 
-    .burger {
+    .burger{
         padding: 8px;
-    }
-
-    .burger span {
-        width: 24px;
-    }
-
-    .contactbutt a.contact {
-        font-size: 16px;
-        padding: 7px 15px;
     }
 }
