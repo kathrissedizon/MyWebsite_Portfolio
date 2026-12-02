@@ -1,3 +1,4 @@
+
 :root{
     --u: calc(100vw / 1536);
 }
@@ -303,9 +304,14 @@ section{
 
 
 /* =====================================================
-   iPAD PRO (1032px pababazxzx)desktop site din ng phone
+   iPAD PRO (769px hanggang 1032px lang)
 ===================================================== */
-@media screen and (max-width: 1032px){
+@media screen and (min-width: 769px) and (max-width: 1032px){
+
+    section,
+    .hero{
+        min-height: 80vh;
+    }
 
     .topbar{
         align-items: center;
@@ -337,7 +343,7 @@ section{
         position: absolute;
         top: auto;
         right: 900px;
-        font-size: clamp(120px, 12vw, 70px);
+        font-size: 120px;
         -webkit-text-stroke: 2px white;
     }
 
@@ -365,10 +371,14 @@ section{
 
 
 /* =====================================================
-   TABLET AT PHONE (768px pababa)
-   Burger + slide-in menu
+   BURGER + SLIDE-IN MENU (768px pababa)
+   Para sa iPad Mini at lahat ng phone
 ===================================================== */
 @media screen and (max-width: 768px){
+
+    .topbar{
+        align-items: center;
+    }
 
     /* Burger */
     .burger{
@@ -395,6 +405,120 @@ section{
 
     .menu.open{
         transform: translateX(0);
+    }
+
+    .menu a{
+        justify-content: center;
+        padding: 18px;
+    }
+}
+
+
+/* =====================================================
+   iPAD MINI (700px hanggang 768px lang)
+===================================================== */
+@media screen and (min-width: 700px) and (max-width: 768px){
+
+    section,
+    .hero{
+        min-height: 80vh;
+    }
+
+    /* Hero */
+    .hero{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero,
+    .about,
+    .credential,
+    .credentials,
+    .contact-section{
+        padding: 40px 5%;
+    }
+
+    .nameonly{
+        position: relative;
+        top: auto;
+        left: auto;
+        right: 150px;
+        font-size: clamp(45px, 12vw, 70px);
+        -webkit-text-stroke: 2px white;
+    }
+
+    .homephoto{
+        position: absolute;
+        top: 80px;
+        transform: none;
+        right: 125px;
+        width: 100%;
+        max-width: 550px;
+        height: auto;
+        margin-top: 20px;
+    }
+
+    .contactbutt a.contact{
+        position: absolute;
+        top: 200px;
+        font-size: 30px;
+        padding: 8px 20px;
+        margin: 2px;
+        left: 40px;
+        z-index: 1;
+    }
+}
+
+
+/* =====================================================
+   PHONES (699px pababa)
+   Naka-stack ang hero
+===================================================== */
+@media screen and (max-width: 699px){
+
+    /* Hero */
+    .hero{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero,
+    .about,
+    .credential,
+    .credentials,
+    .contact-section{
+        padding: 40px 5%;
+    }
+
+    .nameonly{
+        position: relative;
+        top: auto;
+        left: auto;
+        text-align: center;
+        font-size: clamp(45px, 12vw, 70px);
+        -webkit-text-stroke: 2px white;
+    }
+
+    .homephoto{
+        position: relative;
+        top: 40px;
+        left: auto;
+        transform: none;
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        margin-top: 20px;
+    }
+
+    .contactbutt a.contact{
+        position: relative;
+        top: 10px;
+        left: 105px;
+        font-size: 25px;
+        padding: 8px 20px;
+        margin: 8px;
     }
 }
 
