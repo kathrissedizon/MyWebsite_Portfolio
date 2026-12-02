@@ -303,17 +303,19 @@ section{
 
 
 /* =====================================================
-   iPAD PRO (1032px pababazxzx)
+   iPAD PRO (1032px pababazxzx)desktop site din ng phone
 ===================================================== */
 @media screen and (max-width: 1032px){
 
     .topbar{
         align-items: center;
+        padding: 20px;
     }
 
     .menu a{
         justify-content: center;
-        padding: 18px;
+        padding: 20px;
+        font-size: 30px;
     }
 
     /* Hero */
@@ -332,32 +334,32 @@ section{
     }
 
     .nameonly{
-        position: relative;
+        position: absolute;
         top: auto;
-        left: auto;
-        text-align: center;
-        font-size: clamp(45px, 12vw, 70px);
+        right: 900px;
+        font-size: clamp(120px, 12vw, 70px);
         -webkit-text-stroke: 2px white;
     }
 
     .homephoto{
         position: relative;
-        top: 40px;
-        left: auto;
+        top: 70px;
         transform: none;
-        width: 100%;
-        max-width: 450px;
+        right: 150px;
+        width: 180%;
+        max-width: 900px;
         height: auto;
         margin-top: 20px;
     }
 
     .contactbutt a.contact{
-        position: relative;
-        top: 10px;
-        left: 105px;
-        font-size: 25px;
+        position: absolute;
+        top: 320px;
+        left: 60px;
+        font-size: 50px;
         padding: 8px 20px;
         margin: 8px;
+        z-index: 1;
     }
 }
 
