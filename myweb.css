@@ -1,22 +1,18 @@
-
 :root{
     --u: calc(100vw / 1536);
 }
 
-/* ===== BASE NG PAGE ===== */
-*{
-    box-sizing: border-box;   /* para hindi lumaki ang mga element dahil sa padding */
+/* BASE */
+*{ box-sizing: border-box; }
+
+html{
+    scroll-behavior: smooth;
+    min-width: 320px;
 }
 
 body{
     font-family: Verdana, sans-serif;
     margin: 0;
-    min-width: 320px;
-    
-}
-
-html{
-    scroll-behavior: smooth;
     min-width: 320px;
 }
 
@@ -25,14 +21,11 @@ img{
     height: auto;
 }
 
-/* ===== SIZE NG BAWAT SECTION ===== */
 section{
     min-height: 100vh;
-    min-width: none;
-    height: 170vw; 
+    height: 170vw;
 }
 
-/* ===== TOP BAR ===== */
 .topbar{
     display: flex;
     justify-content: space-between;
@@ -44,11 +37,10 @@ section{
 .logo{
     font-size: clamp(24px, 3vw, 40px);
     font-weight: bold;
-    color: rgb(255, 255, 255);
+    color: white;
     padding: 15px 20px;
 }
 
-/* ===== MENU ===== */
 .menu{
     display: flex;
     gap: 0;
@@ -68,7 +60,6 @@ section{
     color: black;
 }
 
-/* ===== BURGER (nakatago sa desktop) ===== */
 .burger{
     display: none;
     flex-direction: column;
@@ -84,23 +75,15 @@ section{
     display: block;
     width: 24px;
     height: 3px;
-    background-color: rgb(255, 255, 255);
+    background-color: white;
     border-radius: 5px;
     transition: transform 0.3s, opacity 0.3s;
 }
 
-/* Nagiging X kapag bukas */
-.burger.active span:nth-child(1){
-    transform: translateY(8px) rotate(45deg);
-}
-.burger.active span:nth-child(2){
-    opacity: 0;
-}
-.burger.active span:nth-child(3){
-    transform: translateY(-8px) rotate(-45deg);
-}
+.burger.active span:nth-child(1){ transform: translateY(8px) rotate(45deg); }
+.burger.active span:nth-child(2){ opacity: 0; }
+.burger.active span:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
 
-/* ===== CONTACT BUTTON ===== */
 .contactbutt a.contact{
     background-color: #fff7ae;
     color: black;
@@ -117,7 +100,6 @@ section{
     background-color: #b5ad62;
 }
 
-/* ===== MAIN LAYOUT ===== */
 .main{
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -131,19 +113,18 @@ section{
     flex-wrap: wrap;
 }
 
-/* ===== HERO ===== */
 .hero{
     position: relative;
     min-height: 100vh;
     padding: 80px 10%;
-    overflow: hidden;   /* para walang sideways scroll */
+    overflow-x: clip;
+    overflow-y: visible;
     background-image: url("tokyoherobg1.jpg");
-    background-size: cover;        /* pupunuin ang buong section */
-    background-position: center;   /* nasa gitna ang picture */
-    background-repeat: no-repeat;  /* hindi uulit-ulitin */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-/* Pangalan (outline) */
 .nameonly{
     position: absolute;
     top: 12%;
@@ -156,7 +137,6 @@ section{
     z-index: 1;
 }
 
-/* Gege (puti + outline) */
 .nickname{
     position: absolute;
     bottom: 10%;
@@ -165,8 +145,8 @@ section{
     font-size: clamp(60px, 12vw, 150px);
     font-weight: 800;
     color: #ffffff;
-    z-index: 1;
     line-height: 1.1;
+    z-index: 1;
 }
 
 .nickname::after{
@@ -178,7 +158,6 @@ section{
     -webkit-text-stroke: 3px white;
 }
 
-/* Gege (dilaw) */
 .nicknsolidcolor{
     position: absolute;
     bottom: 20%;
@@ -187,88 +166,73 @@ section{
     font-size: clamp(60px, 12vw, 150px);
     font-weight: 800;
     color: #fff7ae;
-    z-index: 3;
     line-height: 1.1;
+    z-index: 3;
 }
 
-/* Photo: nasa gitna sa baba */
 .homephoto{
     width: 500px;
     height: auto;
 }
 
 .photo-wrap{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
     justify-content: center;
+    z-index: 2;
+    pointer-events: none;
 }
 
-/* ===== ABOUT / CREDENTIALS / CONTACT ===== */
 .about{
     padding: 80px 10%;
-    background: linear-gradient(to top, #FFB6EB 70%, #a64676);
+    background-image: url("building.jpg");
 }
 
 .credential,
 .credentials{
     padding: 80px 10%;
-    background: linear-gradient(to top, #fff7ae 70%, #FFB6EB);
+    background-image: url("building.jpg");
 }
 
 .contact-section{
     padding: 80px 10%;
-    background: linear-gradient(to top, #f9f9f9 70%, #fff7ae);
+    background: black;
 }
 
-/* ===== FOOTER ===== */
 .bottom{
     padding: 30px;
     background-color: black;
 }
-.slider {
+
+.slider{
     width: 100%;
     overflow: hidden;
     display: flex;
 }
 
-.slider img {
+.slider img{
     width: 100%;
     display: none;
 }
 
-.slider img.active {
+.slider img.active{
     display: block;
 }
 
 
-/* =====================================================
-   DESKTOP (1033px pataas, kasama ang zoom out hanggang 6144px+)
-   DITO MO I-EDIT ANG MGA ELEMENTS. Palitan lang ang numero.
-   Ang numero ay sukat sa px kapag 1536px ang lapad ng screen.
-===================================================== */
-@media screen and (min-width: 1280px){
+/* 1. DESKTOP (1280px pataas) */
+@media screen and (width >= 1280px){
 
-    /* --- Taas ng mga section --- */
+    html,
+    body{ overflow-x: hidden; }
+
     section,
-    .hero{
-       height: 100vh;
-        overflow-x: clip;        /* iwas sideways scroll */
-        overflow-y: visible; 
-    }
-    .photo-wrap{
-        position: absolute;   
-        left: 0;
-        right: 0;
-        bottom: 0;            
-        display: flex;
-        justify-content: center;
-        -index: 2;
-        pointer-events: none;  
-    }
+    .hero{ height: 100vh; }
 
-    /* --- Navbar --- */
-    .topbar{
-        padding: calc(var(--u) * 5);
-    }
+    .topbar{ padding: calc(var(--u) * 5); }
 
     .logo{
         font-size: calc(var(--u) * 30);
@@ -281,7 +245,15 @@ section{
         padding: 0 calc(var(--u) * 20);
     }
 
-    /* --- Padding ng mga section --- */
+    .main{
+        gap: calc(var(--u) * 15);
+        padding: calc(var(--u) * 15);
+    }
+
+    .cards{ gap: calc(var(--u) * 10); }
+
+    .bottom{ padding: calc(var(--u) * 30); }
+
     .hero,
     .about,
     .credential,
@@ -290,426 +262,331 @@ section{
         padding: calc(var(--u) * 60) 6%;
     }
 
-    /* --- Pangalan --- */
     .nameonly{
-        font-size: calc(var(--u) * 140);
+        font-size: calc(var(--u) * 120);
         -webkit-text-stroke: calc(var(--u) * 3) white;
-        top: 12%;      
-        left: 6%;     
-        z-index: 3; 
-        
+        top: 5%;
+        left: 6%;
+        z-index: 3;
     }
 
-    /* --- Gege (puti + outline) --- */
     .nickname{
         font-size: calc(var(--u) * 100);
         bottom: 10%;
         right: 5%;
-        
     }
-   
+
     .nickname::after{
         left: calc(var(--u) * -5);
         top: calc(var(--u) * -30);
         -webkit-text-stroke: calc(var(--u) * 3) white;
     }
 
-    /* --- Gege (dilaw) --- */
     .nicknsolidcolor{
         font-size: calc(var(--u) * 150);
         bottom: 20%;
         right: 5%;
     }
 
-    /* --- Photo --- */
     .homephoto{
-        width: calc(var(--u) * 800);
         position: relative;
-        top: calc(var(--u) * -200);
-        max-width: none;
+        width: calc(var(--u) * 800);      /* LAKI NG PHOTO */
+        top: calc(var(--u) * -200);       /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS, POSITIVE = PABABA) */
+        left: 0;                          /* KALIWA/KANAN NG PHOTO (NEGATIVE = PAKALIWA, POSITIVE = PAKANAN) */
+        max-width: 90vh;                  /* PINAKAMALAKING LAPAD NG PHOTO */
     }
 
-    /* --- Contact button --- */
     .contactbutt a.contact{
         font-size: calc(var(--u) * 40);
         padding: calc(var(--u) * 10) calc(var(--u) * 30);
         border-radius: calc(var(--u) * 40);
-        top: 50%;                       /* taas/baba */
-        left: calc(var(--u) * 100);     /* kaliwa/kanan */
+        top: 50%;
+        left: calc(var(--u) * 100);
         z-index: 5;
     }
 }
 
+/* 1280px hanggang 1500px lang */
+@media screen and (1280px <= width <= 1500px){
 
-/* =====================================================
-   iPAD PRO (769px hanggang 1032px lang)
-===================================================== */
-@media screen and (min-width: 601px) and (max-width: 1032px){
-
-    /* --- Taas ng hero --- */
-    .hero{
-        height: 80vh;
+    .homephoto{
+        width: calc(var(--u) * 1000);      /* LAKI NG PHOTO SA 1280-1500px */
     }
+}
 
-    /* --- Padding ng mga section --- */
+
+/* 2. iPAD (700px hanggang 1279px) */
+@media screen and (700px <= width < 1280px){
+
+    :root{ --u: calc(100vw / 1024); }
+
+   .hero{ height: calc(var(--u) * 700); } 
+
     .hero,
     .about,
     .credential,
     .credentials,
     .contact-section{
-        padding: 25px 5%;
+        padding: calc(var(--u) * 25) 2%;
     }
 
-    /* --- Navbar --- */
     .logo{
-        font-size: 30px;
-        padding-left: 10px;
+        font-size: calc(var(--u) * 50);
+        padding: calc(var(--u) * 15) calc(var(--u) * 20) calc(var(--u) * 15) calc(var(--u) * 10);
     }
 
     .menu a{
-        font-size: 20px;
+        font-size: calc(var(--u) * 30);
+        color: aliceblue;
+        padding: 0 calc(var(--u) * 50);
     }
 
-    /* --- Pangalan --- */
     .nameonly{
-        font-size: 75px;
+        font-size: calc(var(--u) * 100);
         top: 12%;
         left: 6%;
     }
 
-    /* --- Gege (puti + outline) --- */
     .nickname{
-        font-size: 80px;
-        bottom: 10%;
+        font-size: calc(var(--u) * 60);
+        bottom: 15%;
         right: 5%;
     }
 
-    /* --- Gege (dilaw) --- */
+    .nickname::after{
+        left: calc(var(--u) * -5);
+        top: calc(var(--u) * -30);
+    }
+
     .nicknsolidcolor{
-        font-size: 100px;
+        font-size: calc(var(--u) * 100);
         bottom: 20%;
         right: 5%;
     }
 
-    /* --- Photo --- */
-    .homephoto{
-        width: 900vw;
-        top: 1px;          /* negative = pataas, positive = pababa */
-        left: 0;         /* kaliwa/kanan */
-    }
+  .homephoto{
+        position: relative;
+        width: calc(var(--u) * 1161);      /* LAKI NG PHOTO */
+        top: calc(var(--u) * -200);       /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS, POSITIVE = PABABA) */
+        left: auto;                      /* KALIWA/KANAN NG PHOTO (NEGATIVE = PAKALIWA, POSITIVE = PAKANAN) */
+        max-width: 90vh;                  /* PINAKAMALAKING LAPAD NG PHOTO */
+    }         /* HERO + 40 PARA SA TENGA */
 
-    /* --- Contact button --- */
+
+
     .contactbutt a.contact{
-        font-size: 20px;
-        padding: 8px 30px;
-        top: 330px;
-        left: 50px;
+        font-size: calc(var(--u) * 40);
+        padding: calc(var(--u) * 8) calc(var(--u) * 40);
+        top: calc(var(--u) * 450);
+        left: calc(var(--u) * 50);
     }
 }
 
-/* =====================================================
-   PHONES (699px pababa)
-   Naka-stack ang hero
-===================================================== */
-@media screen and (min-width: 481px) and (max-width: 699px){
 
-    /* Hero */
- section,
-    .hero{
-        min-height: 80vh;
-    }
-    
-    .hero{
-        height: 80vh;
-        overflow-x: clip;        /* iwas sideways scroll */
-        overflow-y: visible; 
-    }
-    .photo-wrap{
-        position: absolute;   
-        left: 0;
-        right: 0;
-        bottom: 0;            
-        display: flex;
-        justify-content: flex-start;
-        -index: 2;
-        pointer-events: none;  
-    }
+/* 3. PHONE STRUCTURE (699px pababa) */
+@media screen and (width < 700px){
 
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section{
-        padding: 25px 5%;
-    }
-    
+     section,
+    .hero{ min-height: 0; }
 
-    .nameonly{
-        font-size: 60px;
-    }
+    section{ height: 100vw; }
+
+    .hero{ height: calc(var(--u) * 534); }      /* TAAS NG HERO */
+
+    .photo-wrap{ justify-content: center; } 
+
+    .topbar{ align-items: center; }
+
     .logo{
-        padding-left: 10px;
+        font-size: calc(var(--u) * 30);
+        padding: calc(var(--u) * 15) calc(var(--u) * 20);
     }
 
-    .homephoto{
-        position: relative;
-        top: -172px;
-        transform: none;
-        right: auto;
-        left: 15px;
-        width: 500%;
-        max-width: 490px;
-        min-width: none;
-        height:auto;
-        margin-top: 20px;
-    }
-
-    .contactbutt a.contact{
-        position: relative;
-        top: 190px;
-        left: -10px;
-        font-size: 15px;
-        padding: 8px 30px;
-        margin: 8px;
-        z-index: 1;
-    }
-     .topbar{
-        align-items: center;
-    }
-
-    /* Burger */
     .burger{
         display: flex;
         position: relative;
         z-index: 1001;
     }
 
-    /* Menu: nakatago sa kanan, nagsi-slide papasok */
     .menu{
-        display: flex;
         flex-direction: column;
         position: fixed;
         top: 0;
         right: 0;
         width: 70%;
         height: 100vh;
-        padding-top: 80px;
+        padding-top: calc(var(--u) * 80);
         background-color: #1b1303;
         transform: translateX(100%);
         transition: transform 0.3s ease;
         z-index: 1000;
     }
 
-    .menu.open{
-        transform: translateX(0);
-    }
+    .menu.open{ transform: translateX(0); }
 
     .menu a{
         justify-content: center;
-        padding: 18px;
+        font-size: calc(var(--u) * 20);
+        padding: calc(var(--u) * 18);
         color: aliceblue;
     }
-}
 
+    .nickname{ font-size: calc(var(--u) * 100); }
 
-/* =====================================================
-   STANDARD PHONES (480px pababa)
-===================================================== */
-@media screen and (max-width: 480px){
-section,
-    .hero{
-        min-height: 100vw;
-    }
-    
-    .hero{
-        height: 80vh;
-        overflow-x: clip;        /* iwas sideways scroll */
-        overflow-y: visible; 
-    }
-    .photo-wrap{
-        position: absolute;   
-        left: 0;
-        right: 0;
-        bottom: 0;            
-        display: flex;
-        justify-content: flex-start;
-        -index: 2;
-        pointer-events: none;  
+    .nickname::after{
+        left: calc(var(--u) * -5);
+        top: calc(var(--u) * -30);
     }
 
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section{
-        padding: 51px 5%;
-    }
-    
-
-    .nameonly{
-        font-size: 40px;
-        top: 30px;
-    }
-    .logo{
-        padding-left: 5px;
-        padding: 10%;
-    }
-
-.homephoto{
-    position: relative;
-    top: -177px;
-    left: -20px;
-    width: 487px;
-    max-width: none;
-    height: auto;
-    margin-top: 20px;
-    flex-shrink: 0;
-}
+    .nicknsolidcolor{ font-size: calc(var(--u) * 150); }
 
     .contactbutt a.contact{
         position: relative;
-        top: 90px;
-        left: -10px;
-        font-size: 15px;
-        padding: 8px 25px;
-        margin: 8px;
+        left: calc(var(--u) * -10);
+        font-size: calc(var(--u) * 15);
+        margin: calc(var(--u) * 8);
         z-index: 1;
-    }
-     .topbar{
-        align-items: center;
-    }
-
-    /* Burger */
-    .burger{
-        display: flex;
-        position: relative;
-        z-index: 1001;
-    }
-
-    /* Menu: nakatago sa kanan, nagsi-slide papasok */
-    .menu{
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 0;
-        right: 0;
-        width: 70%;
-        height: 100vh;
-        padding-top: 80px;
-        background-color: #1b1303;
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-        z-index: 1000;
-    }
-
-    .menu.open{
-        transform: translateX(0);
-    }
-
-    .menu a{
-        justify-content: center;
-        padding: 18px;
-        color: aliceblue;
-    }
-
-}
-/* =====================================================
-   SMALL PHONES (375px pababa)
-===================================================== */
-@media screen and (max-width: 375px) {
-section,
-    .hero{
-       height: 100vw;
-    }
-    
-    .hero{
-        height: 80vh;
-        overflow-x: clip;        /* iwas sideways scroll */
-        overflow-y: visible; 
-    }
-    .photo-wrap{
-        position: absolute;   
-        left: 0;
-        right: 0;
-        bottom: 0;            
-        display: flex;
-        justify-content: flex-start;
-        -index: 2;
-        pointer-events: none;  
-    }
-
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section{
-        padding: 51px 5%;
-    }
-    
-
-    .nameonly{
-        font-size: 40px;
-        top: 30px;
-    }
-    .logo{
-        padding-left: 5px;
-        padding: 10%;
     }
 
     .homephoto{
-    position: relative;      /* kailangan para gumana ang left/top */
-    width: 435px;
-    left: -48px;                 /* kaliwa/kanan: negative = pakaliwa, positive = pakanan */
-    top: -145px;                  /* taas/baba: negative = pataas */
-    margin: 0;               /* tanggalin ang margin-top at margin-right */
-    flex-shrink: 0;
+        position: relative;
+        flex-shrink: 0;
+    }
+}
 
+
+/* 4. BIG PHONE (481px hanggang 699px) */
+@media screen and (480px < width < 700px){
+
+    :root{ --u: calc(100vw / 600); }
+    
+    section,
+    .hero{ min-height: 0; }
+
+    section{ height: 100vw; }
+
+    .hero{ height: calc(var(--u) * 534); }      /* TAAS NG HERO */
+
+    .photo-wrap{ justify-content: center; }     /* PAGITNA NG PHOTO */
+
+    .hero,
+    .about,
+    .credential,
+    .credentials,
+    .contact-section{
+        padding: calc(var(--u) * 51) 5%;
+    }
+
+    .logo{ padding: 10%; }
+
+    .nameonly{
+        font-size: calc(var(--u) * 40);
+        top: calc(var(--u) * 30);
+    }
+
+    .homephoto{
+      top: calc(var(--u) * -157);              /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS) */
+        left: -15px;                                /* KALIWA/KANAN. NEGATIVE = PAKALIWA, POSITIVE = PAKANAN */
+        right: auto;                            /* TINANGGAL ANG right, ITO ANG PUMIPIGIL SA PAGGITNA */
+        width: auto;
+        height: calc(var(--u) * 613);           /* LAKI NG PHOTO */
+        max-width: none;
+        margin: 0;
     }
 
     .contactbutt a.contact{
-        position: relative;
-        top: 90px;
-        left: -10px;
-        font-size: 15px;
-        padding: 8px 25px;
-        margin: 8px;
-        z-index: 1;
+        top: calc(var(--u) * 90);
+        padding: calc(var(--u) * 8) calc(var(--u) * 25);
     }
-     .topbar{
-        align-items: center;
+}
+
+/* 5. STANDARD PHONE (376px hanggang 480px) */
+@media screen and (375px < width <= 480px){
+
+    :root{ --u: calc(100vw / 480); }
+
+    section,
+    .hero{ min-height: 0; }
+
+    section{ height: 100vw; }
+
+    .hero{ height: calc(var(--u) * 534); }      /* TAAS NG HERO */
+
+    .photo-wrap{ justify-content: center; }     /* PAGITNA NG PHOTO */
+
+    .hero,
+    .about,
+    .credential,
+    .credentials,
+    .contact-section{
+        padding: calc(var(--u) * 51) 5%;
     }
 
-    /* Burger */
-    .burger{
-        display: flex;
-        position: relative;
-        z-index: 1;
+    .logo{ padding: 10%; }
+
+    .nameonly{
+        font-size: calc(var(--u) * 40);
+        top: calc(var(--u) * 30);
     }
 
-    /* Menu: nakatago sa kanan, nagsi-slide papasok */
-    .menu{
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 0;
-        right: 0;
-        width: 70%;
-        height: 100vh;
-        padding-top: 80px;
-        background-color: #1b1303;
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-        z-index: 1000;
+    .homephoto{
+      top: calc(var(--u) * -150);              /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS) */
+        left: -15px;                                /* KALIWA/KANAN. NEGATIVE = PAKALIWA, POSITIVE = PAKANAN */
+        right: auto;                            /* TINANGGAL ANG right, ITO ANG PUMIPIGIL SA PAGGITNA */
+        width: auto;
+        height: calc(var(--u) * 613);           /* LAKI NG PHOTO */
+        max-width: none;
+        margin: 0;
     }
 
-    .menu.open{
-        transform: translateX(0);
+    .contactbutt a.contact{
+        top: calc(var(--u) * 90);
+        padding: calc(var(--u) * 8) calc(var(--u) * 25);
+    }
+}
+
+
+/* 6. SMALL PHONE (375px pababa) */
+@media screen and (width <= 375px){
+
+    :root{ --u: calc(100vw / 375); }
+
+    section,
+    .hero{ min-height: 0; }
+
+    section{ height: 100vw; }
+
+    .hero{ height: calc(var(--u) * 534); }      /* TAAS NG HERO */
+
+    .photo-wrap{ justify-content: center; }     /* PAGITNA NG PHOTO */
+
+    .hero,
+    .about,
+    .credential,
+    .credentials,
+    .contact-section{
+        padding: calc(var(--u) * 51) 5%;
     }
 
-    .menu a{
-        justify-content: center;
-        padding: 18px;
-        color: aliceblue;
+    .logo{ padding: 10%; }
+
+    .nameonly{
+        font-size: calc(var(--u) * 40);
+        top: calc(var(--u) * 30);
     }
 
+    .homephoto{
+      top: calc(var(--u) * -150);              /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS) */
+        left: -50px;                                /* KALIWA/KANAN. NEGATIVE = PAKALIWA, POSITIVE = PAKANAN */
+        right: auto;                            /* TINANGGAL ANG right, ITO ANG PUMIPIGIL SA PAGGITNA */
+        width: auto;
+        height: calc(var(--u) * 613);           /* LAKI NG PHOTO */
+        max-width: none;
+        margin: 0;
+    }
+
+    .contactbutt a.contact{
+        top: calc(var(--u) * 90);
+        padding: calc(var(--u) * 8) calc(var(--u) * 25);
+    }
 }
