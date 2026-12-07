@@ -1,592 +1,1081 @@
-:root{
-    --u: calc(100vw / 1536);
+/* =====================================================
+   MYWEB.CSS  (CLEAN VERSION NG CODE Q)
+
+   LAMAN:
+   1. BASE + FONTS
+   2. TOPBAR / MENU
+   3. HOME (HERO)            <- may BACKGROUND na pwede palitan
+   4. ABOUT ME               <- may BACKGROUND na pwede palitan
+   5. CREDENTIALS            <- may BACKGROUND na pwede palitan
+   6. CONTACT                <- may BACKGROUND na pwede palitan
+   7. FOOTER
+   8. SCROLL EFFECT + SNAP
+   9. RESPONSIVE (Desktop / iPad / Phones)
+
+   TIP: hanapin mo ang ">>> PALITAN BG <<<" para mabilis
+   makita kung saan papalitan ang background.
+   ===================================================== */
+
+:root {
+  --u: calc(100vw / 1536);
 }
 
-/* BASE */
-*{ box-sizing: border-box; }
-
-html{
-    scroll-behavior: smooth;
-    min-width: 320px;
+/* =====================================================
+   1. BASE + FONTS
+   ===================================================== */
+* {
+  box-sizing: border-box;
 }
 
-body{
-    font-family: Verdana, sans-serif;
-    margin: 0;
-    min-width: 320px;
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity; /* SNAP: dahan-dahang humihila sa susunod na section */
+  min-width: 320px;
 }
 
-img{
-    max-width: 100%;
-    height: auto;
+body {
+  font-family: Verdana, sans-serif;
+  margin: 0;
+  min-width: 320px;
 }
 
-section{
-    min-height: 100vh;
-    height: 170vw;
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-.topbar{
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch;
-    background-color: #160b02;
-    padding: 0 35px;
+/* normal text (Canva Sans style) */
+.about,
+.credential,
+.contact-section,
+.cred-card {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
 }
 
-.logo{
-    font-size: clamp(24px, 3vw, 40px);
-    font-weight: bold;
-    color: white;
-    padding: 15px 20px;
+/* topbar, pangalan, contact button */
+.topbar,
+.menu,
+.nameonly,
+.contactbutt {
+  font-family: "Noto Sans", sans-serif;
 }
 
-.menu{
-    display: flex;
-    gap: 0;
+/* headings, titles, numbers (League Gothic) */
+.nickname,
+.about-heading h1,
+.credentials-heading h1,
+.contact-container h1,
+.about-intro-card h2,
+.about-card h2,
+.card-number {
+  font-family: "League Gothic", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400; /* League Gothic ay isang weight lang, iwas fake bold */
+  letter-spacing: 0.04em;
 }
 
-.menu a{
-    display: flex;
-    align-items: center;
-    padding: 0 20px;
-    font-size: 14px;
-    color: black;
-    text-decoration: none;
+.about-heading h1,
+.credentials-heading h1,
+.contact-container h1,
+.about-intro-card h2,
+.about-card h2,
+.card-number {
+  text-transform: uppercase;
 }
 
-.menu a:hover{
-    background: rgb(249, 249, 164);
-    color: black;
+/* =====================================================
+   2. TOPBAR / MENU
+   ===================================================== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  background-color: #160b02;
+  padding: 0 35px;
+  scroll-snap-align: start;
 }
 
-.burger{
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    z-index: 1001;
+.logo {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: bold;
+  color: white;
+  padding: 15px 20px;
 }
 
-.burger span{
-    display: block;
-    width: 24px;
-    height: 3px;
-    background-color: white;
-    border-radius: 5px;
-    transition: transform 0.3s, opacity 0.3s;
+.menu {
+  display: flex;
+  gap: 0;
 }
 
-.burger.active span:nth-child(1){ transform: translateY(8px) rotate(45deg); }
-.burger.active span:nth-child(2){ opacity: 0; }
-.burger.active span:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
-
-.contactbutt a.contact{
-    background-color: #fff7ae;
-    color: black;
-    font-size: 65px;
-    font-weight: bolder;
-    padding: 0 60px;
-    border-radius: 70px;
-    position: absolute;
-    top: 400px;
-    left: 100px;
+.menu a {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 14px;
+  color: aliceblue;
+  text-decoration: none;
 }
 
-.contactbutt a.contact:hover{
-    background-color: #b5ad62;
+.menu a:hover {
+  background: rgb(249, 249, 164);
+  color: black;
 }
 
-.main{
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 15px;
-    padding: 15px;
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
 }
 
-.cards{
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+.burger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: white;
+  border-radius: 5px;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
 }
 
-.hero{
-    position: relative;
-    min-height: 100vh;
-    padding: 80px 10%;
+.burger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.burger.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =====================================================
+   SECTIONS (pareho ang basic ng lahat)
+   ===================================================== */
+section {
+  scroll-snap-align: start;
+}
+
+/* =====================================================
+   3. HOME (HERO)
+   ===================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 80px 10%;
+  overflow-x: clip;
+  overflow-y: visible;
+
+  /* >>> PALITAN BG <<< (HOME) */
+  background-image: url("tokyoherobg1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.nameonly {
+  position: absolute;
+  top: 12%;
+  left: 6%;
+  margin: 0;
+  font-size: clamp(50px, 9vw, 130px);
+  line-height: 1.1;
+  color: transparent;
+  -webkit-text-stroke: 3px white;
+  z-index: 1;
+}
+
+.nickname {
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+  margin: 0;
+  font-size: clamp(60px, 12vw, 150px);
+  color: #ffffff;
+  line-height: 1.1;
+  z-index: 1;
+}
+
+.nickname::after {
+  content: "Gege";
+  position: absolute;
+  left: -5px;
+  top: -20px;
+  color: transparent;
+  -webkit-text-stroke: 3px white;
+}
+
+.homephoto {
+  width: 500px;
+  height: auto;
+}
+
+.contactbutt a.contact {
+  background-color: #fff7ae;
+  color: black;
+  font-size: 65px;
+  font-weight: bolder;
+  padding: 0 60px;
+  border-radius: 70px;
+  position: absolute;
+  top: 400px;
+  left: 100px;
+}
+
+.contactbutt a.contact:hover {
+  background-color: #b5ad62;
+}
+
+/* =====================================================
+   SHARED: ABOUT / CREDENTIALS / CONTACT (page 2, 3, 4)
+   ===================================================== */
+.about,
+.credential,
+.contact-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  height: auto;
+  padding: 80px 8%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* =====================================================
+   4. ABOUT ME
+   ===================================================== */
+.about {
+  /* >>> PALITAN BG <<< (ABOUT ME) */
+  background-color: #160b02;
+  background-image: url("glass.jpe");
+  /* gusto mo ng picture? tanggalin ang // sa baba at ilagay ang filename:
+    background-image: url("building.jpg"); */
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.about-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.about-heading h1 {
+  color: white;
+  font-size: clamp(48px, 6vw, 78px);
+  margin: 0 0 15px;
+}
+
+.about-heading p {
+  color: white;
+  font-size: 16px;
+}
+
+/* mahabang card sa ibabaw ng 3 cards */
+.about-intro-card {
+  background: rgba(22, 11, 2, 0.9);
+  border: 1px solid #fff7ae;
+  border-radius: 20px;
+  padding: 40px 30px;
+  margin-bottom: 25px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.about-intro-card:hover {
+  transform: translateY(-10px); /*tumataas sha pag nahohover*/
+  background: rgba(45, 29, 14, 0.95);
+}
+
+.about-intro-card h2 {
+  color: #fff7ae;
+  font-size: clamp(26px, 3vw, 34px);
+  margin: 0 0 15px;
+}
+
+.about-intro-card p {
+  color: white;
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.about-card {
+  background: rgba(68, 67, 67, 0.95);
+  border: 1px solid #d1c454;
+  border-radius: 20px;
+  padding: 40px 30px;
+  min-height: 280px;
+  transition: 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-10px);
+  background: rgba(147, 145, 145, 0.95);
+}
+
+.card-number {
+  color: #fff7ae;
+  font-size: 48px;
+}
+
+.about-card h2 {
+  color: #fff7ae;
+  font-size: clamp(26px, 3vw, 34px);
+  margin: 25px 0 15px;
+}
+
+.about-card p {
+  color: white;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =====================================================
+   5. CREDENTIALS
+   ===================================================== */
+.credential {
+  /* >>> PALITAN BG <<< (CREDENTIALS) */
+  background-color: #160b02;
+  background-image: url("glass.jpe");
+  /* gusto mo ng picture? tanggalin ang // sa baba at ilagay ang filename:
+    background-image: url("building.jpg"); */
+}
+
+.credentials-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.credentials-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.credentials-heading h1 {
+  color: white;
+  font-size: clamp(45px, 6vw, 78px);
+  margin: 0 0 15px;
+}
+
+.credentials-heading p {
+  color: white;
+  font-size: 15px;
+}
+
+.slider-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.credentials-slider {
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  width: 100%;
+  padding: 20px 5px 35px;
+}
+
+.credentials-slider::-webkit-scrollbar {
+  height: 8px;
+}
+
+.credentials-slider::-webkit-scrollbar-thumb {
+  background: #fff7ae;
+  border-radius: 20px;
+}
+
+.credentials-slider::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+}
+
+.credential-card {
+  flex: 0 0 70%;
+  height: 400px;
+  background: rgba(30, 28, 26, 0.9);
+  border: 1px solid #fffde9;
+  border-radius: 20px;
+  overflow: hidden;
+  scroll-snap-align: center;
+}
+
+.credential-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slide-btn {
+  position: absolute;
+  z-index: 5;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #ecdf7d;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.slide-btn.prev {
+  left: -20px;
+}
+.slide-btn.next {
+  right: -20px;
+}
+.slide-btn:hover {
+  background: #fffbdf;
+}
+
+/* CREDENTIAL CARD (PLAIN) */
+.cred-card {
+  background: rgba(0, 0, 0, 0.85); /* >>> PALITAN BG NG CARD <<< */
+  border: 1px solid #fff7ae;
+  border-radius: 20px;
+  padding: 40px 35px;
+  margin-bottom: 50px;
+}
+
+.cred-group {
+  margin-bottom: 25px;
+}
+.cred-group:last-child {
+  margin-bottom: 0;
+}
+
+.cred-group h2 {
+  color: #d7c52a;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.cred-group ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.cred-group li {
+  color: white;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   6. CONTACT
+   ===================================================== */
+.contact-section {
+  background-color: #160b02;
+}
+
+.contact-container {
+  width: 100%;
+  text-align: center;
+}
+
+.contact-container h1 {
+  color: white;
+  font-size: clamp(45px, 6vw, 78px);
+  margin: 0 0 15px;
+}
+
+.contact-container p {
+  color: white;
+  margin: 0 0 40px;
+}
+
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.contact-buttons a {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  transition: 0.3s ease;
+}
+
+.contact-buttons img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.contact-buttons a:hover {
+  transform: translateY(-8px) scale(1.1);
+}
+
+/* =====================================================
+   7. FOOTER
+   ===================================================== */
+.bottom {
+  padding: 30px;
+  background-color: rgb(35, 16, 16);
+}
+
+/* =====================================================
+   8. SCROLL REVEAL EFFECT
+   ===================================================== */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.show {
+  opacity: 1;
+  animation: revealUp 0.9s ease backwards;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* HOME: sunod-sunod na labas */
+.homephoto.show {
+  animation-delay: 0s;
+}
+.nameonly.show {
+  animation-delay: 0.2s;
+}
+.nickname.show {
+  animation-delay: 0.4s;
+}
+.contactbutt a.contact.show {
+  animation-delay: 0.6s;
+}
+
+/* cards at buttons: isa-isang labas */
+.about-card:nth-child(2).show,
+.contact-buttons a:nth-child(2).show {
+  animation-delay: 0.15s;
+}
+.about-card:nth-child(3).show,
+.contact-buttons a:nth-child(3).show {
+  animation-delay: 0.3s;
+}
+.contact-buttons a:nth-child(4).show {
+  animation-delay: 0.45s;
+}
+
+/* para sa mga ayaw ng animation */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* =====================================================
+   9. RESPONSIVE
+   ===================================================== */
+
+/* ---------- ABOUT / CREDENTIALS / CONTACT ---------- */
+@media screen and (max-width: 900px) {
+  .about-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .about,
+  .credential,
+  .contact-section {
+    padding: 60px 6%;
+  }
+
+  .credential-card {
+    flex: 0 0 90%;
+    height: 280px;
+  }
+
+  .slide-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 15px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+  .about-card:last-child {
+    grid-column: auto;
+  }
+
+  .contact-buttons {
+    gap: 20px;
+  }
+
+  .contact-buttons a {
+    width: 60px;
+    height: 60px;
+  }
+
+  .contact-buttons img {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ---------- 1. DESKTOP (1280px pataas) ---------- */
+@media screen and (width >= 1280px) {
+  /* clip (hindi hidden) para hindi masira ang scroll snap */
+  html,
+  body {
     overflow-x: clip;
-    overflow-y: visible;
-    background-image: url("tokyoherobg1.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
+  }
 
-.nameonly{
-    position: absolute;
-    top: 12%;
+  .hero {
+    height: 100vh;
+    padding: calc(var(--u) * 60) 6%;
+  }
+
+  .topbar {
+    padding: calc(var(--u) * 5);
+  }
+
+  .logo {
+    font-size: calc(var(--u) * 30);
+    padding: calc(var(--u) * 15) calc(var(--u) * 20);
+  }
+
+  .menu a {
+    font-size: calc(var(--u) * 20);
+    padding: 0 calc(var(--u) * 20);
+  }
+
+  .bottom {
+    padding: calc(var(--u) * 30);
+  }
+
+  .nameonly {
+    font-size: calc(var(--u) * 120);
+    -webkit-text-stroke: calc(var(--u) * 3) white;
+    top: 5%;
     left: 6%;
-    margin: 0;
-    font-size: clamp(50px, 9vw, 130px);
-    line-height: 1.1;
-    color: transparent;
-    -webkit-text-stroke: 3px white;
-    z-index: 1;
-}
+    z-index: 3;
+  }
 
-.nickname{
-    position: absolute;
+  .nickname {
+    font-size: calc(var(--u) * 100);
     bottom: 10%;
     right: 5%;
-    margin: 0;
-    font-size: clamp(60px, 12vw, 150px);
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.1;
-    z-index: 1;
-}
+  }
 
-.nickname::after{
-    content: "Gege";
-    position: absolute;
-    left: -5px;
-    top: -20px;
-    color: transparent;
-    -webkit-text-stroke: 3px white;
-}
+  .nickname::after {
+    left: calc(var(--u) * -5);
+    top: calc(var(--u) * -30);
+    -webkit-text-stroke: calc(var(--u) * 3) white;
+  }
 
-.nicknsolidcolor{
-    position: absolute;
-    bottom: 20%;
-    right: 5%;
-    margin: 0;
-    font-size: clamp(60px, 12vw, 150px);
-    font-weight: 800;
-    color: #fff7ae;
-    line-height: 1.1;
-    z-index: 3;
-}
+  .homephoto {
+    position: relative;
+    width: calc(var(--u) * 800); /* LAKI NG PHOTO */
+    top: calc(var(--u) * -200); /* TAAS/BABA (NEGATIVE = PATAAS) */
+    left: 0; /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
+    max-width: 90vh; /* PINAKAMALAKING LAPAD */
+  }
 
-.homephoto{
-    width: 500px;
-    height: auto;
-}
-
-.photo-wrap{
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    justify-content: center;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.about{
-    padding: 80px 10%;
-    background-image: url("building.jpg");
-}
-
-.credential,
-.credentials{
-    padding: 80px 10%;
-    background-image: url("building.jpg");
-}
-
-.contact-section{
-    padding: 80px 10%;
-    background: black;
-}
-
-.bottom{
-    padding: 30px;
-    background-color: black;
-}
-
-.slider{
-    width: 100%;
-    overflow: hidden;
-    display: flex;
-}
-
-.slider img{
-    width: 100%;
-    display: none;
-}
-
-.slider img.active{
-    display: block;
-}
-
-
-/* 1. DESKTOP (1280px pataas) */
-@media screen and (width >= 1280px){
-
-    html,
-    body{ overflow-x: hidden; }
-
-    section,
-    .hero{ height: 100vh; }
-
-    .topbar{ padding: calc(var(--u) * 5); }
-
-    .logo{
-        font-size: calc(var(--u) * 30);
-        padding: calc(var(--u) * 15) calc(var(--u) * 20);
-    }
-
-    .menu a{
-        font-size: calc(var(--u) * 20);
-        color: aliceblue;
-        padding: 0 calc(var(--u) * 20);
-    }
-
-    .main{
-        gap: calc(var(--u) * 15);
-        padding: calc(var(--u) * 15);
-    }
-
-    .cards{ gap: calc(var(--u) * 10); }
-
-    .bottom{ padding: calc(var(--u) * 30); }
-
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section{
-        padding: calc(var(--u) * 60) 6%;
-    }
-
-    .nameonly{
-        font-size: calc(var(--u) * 120);
-        -webkit-text-stroke: calc(var(--u) * 3) white;
-        top: 5%;
-        left: 6%;
-        z-index: 3;
-    }
-
-    .nickname{
-        font-size: calc(var(--u) * 100);
-        bottom: 10%;
-        right: 5%;
-    }
-
-    .nickname::after{
-        left: calc(var(--u) * -5);
-        top: calc(var(--u) * -30);
-        -webkit-text-stroke: calc(var(--u) * 3) white;
-    }
-
-    .nicknsolidcolor{
-        font-size: calc(var(--u) * 150);
-        bottom: 20%;
-        right: 5%;
-    }
-
-    .homephoto{
-        position: relative;
-        width: calc(var(--u) * 800);      /* LAKI NG PHOTO */
-        top: calc(var(--u) * -200);       /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS, POSITIVE = PABABA) */
-        left: 0;                          /* KALIWA/KANAN NG PHOTO (NEGATIVE = PAKALIWA, POSITIVE = PAKANAN) */
-        max-width: 90vh;                  /* PINAKAMALAKING LAPAD NG PHOTO */
-    }
-
-    .contactbutt a.contact{
-        font-size: calc(var(--u) * 40);
-        padding: calc(var(--u) * 10) calc(var(--u) * 30);
-        border-radius: calc(var(--u) * 40);
-        top: 50%;
-        left: calc(var(--u) * 100);
-        z-index: 5;
-    }
+  .contactbutt a.contact {
+    font-size: calc(var(--u) * 40);
+    padding: calc(var(--u) * 10) calc(var(--u) * 30);
+    border-radius: calc(var(--u) * 40);
+    top: 50%;
+    left: calc(var(--u) * 100);
+    z-index: 5;
+  }
 }
 
 /* 1280px hanggang 1500px lang */
-@media screen and (1280px <= width <= 1500px){
-
-    .homephoto{
-        width: calc(var(--u) * 1000);      /* LAKI NG PHOTO SA 1280-1500px */
-    }
+@media screen and (1280px <= width <= 1500px) {
+  .homephoto {
+    width: calc(var(--u) * 1000);
+  } /* LAKI NG PHOTO SA 1280-1500px */
 }
 
+/* ---------- 2. iPAD (700px hanggang 1279px) ---------- */
+@media screen and (700px <= width < 1280px) {
+  :root {
+    --u: calc(100vw / 1024);
+  }
 
-/* 2. iPAD (700px hanggang 1279px) */
-@media screen and (700px <= width < 1280px){
+  .hero {
+    height: calc(var(--u) * 700);
+    padding: calc(var(--u) * 25) 2%;
+  }
 
-    :root{ --u: calc(100vw / 1024); }
+  .logo {
+    font-size: calc(var(--u) * 50);
+    padding: calc(var(--u) * 15) calc(var(--u) * 20) calc(var(--u) * 15)
+      calc(var(--u) * 10);
+  }
 
-   .hero{ height: calc(var(--u) * 700); } 
+  .menu a {
+    font-size: calc(var(--u) * 30);
+    padding: 0 calc(var(--u) * 50);
+  }
 
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section{
-        padding: calc(var(--u) * 25) 2%;
-    }
+  .nameonly {
+    font-size: calc(var(--u) * 100);
+    top: 12%;
+    left: 6%;
+  }
 
-    .logo{
-        font-size: calc(var(--u) * 50);
-        padding: calc(var(--u) * 15) calc(var(--u) * 20) calc(var(--u) * 15) calc(var(--u) * 10);
-    }
+  .nickname {
+    font-size: calc(var(--u) * 60);
+    bottom: 15%;
+    right: 5%;
+  }
 
-    .menu a{
-        font-size: calc(var(--u) * 30);
-        color: aliceblue;
-        padding: 0 calc(var(--u) * 50);
-    }
+  .nickname::after {
+    left: calc(var(--u) * -5);
+    top: calc(var(--u) * -30);
+  }
 
-    .nameonly{
-        font-size: calc(var(--u) * 100);
-        top: 12%;
-        left: 6%;
-    }
+  .homephoto {
+    position: relative;
+    width: calc(var(--u) * 1161); /* LAKI NG PHOTO */
+    top: calc(var(--u) * -200); /* TAAS/BABA (NEGATIVE = PATAAS) */
+    left: calc(var(--u) * -90); /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
+    max-width: 90vh; /* PINAKAMALAKING LAPAD */
+  }
 
-    .nickname{
-        font-size: calc(var(--u) * 60);
-        bottom: 15%;
-        right: 5%;
-    }
-
-    .nickname::after{
-        left: calc(var(--u) * -5);
-        top: calc(var(--u) * -30);
-    }
-
-    .nicknsolidcolor{
-        font-size: calc(var(--u) * 100);
-        bottom: 20%;
-        right: 5%;
-    }
-
-  .homephoto{
-        position: relative;
-        width: calc(var(--u) * 1161);      /* LAKI NG PHOTO */
-        top: calc(var(--u) * -200);       /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS, POSITIVE = PABABA) */
-        left: auto;                      /* KALIWA/KANAN NG PHOTO (NEGATIVE = PAKALIWA, POSITIVE = PAKANAN) */
-        max-width: 90vh;                  /* PINAKAMALAKING LAPAD NG PHOTO */
-    }         /* HERO + 40 PARA SA TENGA */
-
-
-
-    .contactbutt a.contact{
-        font-size: calc(var(--u) * 40);
-        padding: calc(var(--u) * 8) calc(var(--u) * 40);
-        top: calc(var(--u) * 450);
-        left: calc(var(--u) * 50);
-    }
+  .contactbutt a.contact {
+    font-size: calc(var(--u) * 40);
+    padding: calc(var(--u) * 8) calc(var(--u) * 40);
+    top: calc(var(--u) * 450);
+    left: calc(var(--u) * 50);
+  }
 }
 
+/* ---------- 3. PHONES (699px pababa) ---------- */
+@media screen and (width < 700px) {
+  .hero {
+    min-height: 0;
+    height: calc(var(--u) * 534); /* TAAS NG HERO */
+    padding: calc(var(--u) * 51) 5%;
+  }
 
-/* 3. PHONE STRUCTURE (699px pababa) */
-@media screen and (width < 700px){
+  .topbar {
+    align-items: center;
+  }
 
-     section,
-    .hero{ min-height: 0; }
+  .logo {
+    font-size: calc(var(--u) * 30);
+    padding: 10%;
+  }
 
-    section{ height: 100vw; }
+  .burger {
+    display: flex;
+    position: relative;
+  }
 
-    .hero{ height: calc(var(--u) * 534); }      /* TAAS NG HERO */
+  .menu {
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100vh;
+    padding-top: calc(var(--u) * 80);
+    background-color: #1b1303;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+  }
 
-    .photo-wrap{ justify-content: center; } 
+  .menu.open {
+    transform: translateX(0);
+  }
 
-    .topbar{ align-items: center; }
+  .menu a {
+    justify-content: center;
+    font-size: calc(var(--u) * 20);
+    padding: calc(var(--u) * 18);
+  }
 
-    .logo{
-        font-size: calc(var(--u) * 30);
-        padding: calc(var(--u) * 15) calc(var(--u) * 20);
-    }
+  .nameonly {
+    font-size: calc(var(--u) * 40);
+    top: calc(var(--u) * 30);
+  }
 
-    .burger{
-        display: flex;
-        position: relative;
-        z-index: 1001;
-    }
+  .nickname {
+    font-size: calc(var(--u) * 100);
+  }
 
-    .menu{
-        flex-direction: column;
-        position: fixed;
-        top: 0;
-        right: 0;
-        width: 70%;
-        height: 100vh;
-        padding-top: calc(var(--u) * 80);
-        background-color: #1b1303;
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-        z-index: 1000;
-    }
+  .nickname::after {
+    left: calc(var(--u) * -5);
+    top: calc(var(--u) * -30);
+  }
 
-    .menu.open{ transform: translateX(0); }
+  .homephoto {
+    position: relative;
+    flex-shrink: 0;
+    right: auto;
+    width: auto;
+    height: calc(var(--u) * 613); /* LAKI NG PHOTO */
+    max-width: none;
+    margin: 0;
+  }
 
-    .menu a{
-        justify-content: center;
-        font-size: calc(var(--u) * 20);
-        padding: calc(var(--u) * 18);
-        color: aliceblue;
-    }
-
-    .nickname{ font-size: calc(var(--u) * 100); }
-
-    .nickname::after{
-        left: calc(var(--u) * -5);
-        top: calc(var(--u) * -30);
-    }
-
-    .nicknsolidcolor{ font-size: calc(var(--u) * 150); }
-
-    .contactbutt a.contact{
-        position: relative;
-        left: calc(var(--u) * -10);
-        font-size: calc(var(--u) * 15);
-        margin: calc(var(--u) * 8);
-        z-index: 1;
-    }
-
-    .homephoto{
-        position: relative;
-        flex-shrink: 0;
-    }
+  .contactbutt a.contact {
+    position: relative;
+    top: calc(var(--u) * 90);
+    left: calc(var(--u) * -10);
+    font-size: calc(var(--u) * 15);
+    padding: calc(var(--u) * 8) calc(var(--u) * 25);
+    margin: calc(var(--u) * 8);
+    z-index: 1;
+  }
 }
 
+/* BIG PHONE (481px hanggang 699px) */
+@media screen and (480px < width < 700px) {
+  :root {
+    --u: calc(100vw / 600);
+  }
 
-/* 4. BIG PHONE (481px hanggang 699px) */
-@media screen and (480px < width < 700px){
-
-    :root{ --u: calc(100vw / 600); }
-    
-    section,
-    .hero{ min-height: 0; }
-
-    section{ height: 100vw; }
-
-    .hero{ height: calc(var(--u) * 534); }      /* TAAS NG HERO */
-
-    .photo-wrap{ justify-content: center; }     /* PAGITNA NG PHOTO */
-
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section{
-        padding: calc(var(--u) * 51) 5%;
-    }
-
-    .logo{ padding: 10%; }
-
-    .nameonly{
-        font-size: calc(var(--u) * 40);
-        top: calc(var(--u) * 30);
-    }
-
-    .homephoto{
-      top: calc(var(--u) * -157);              /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS) */
-        left: -15px;                                /* KALIWA/KANAN. NEGATIVE = PAKALIWA, POSITIVE = PAKANAN */
-        right: auto;                            /* TINANGGAL ANG right, ITO ANG PUMIPIGIL SA PAGGITNA */
-        width: auto;
-        height: calc(var(--u) * 613);           /* LAKI NG PHOTO */
-        max-width: none;
-        margin: 0;
-    }
-
-    .contactbutt a.contact{
-        top: calc(var(--u) * 90);
-        padding: calc(var(--u) * 8) calc(var(--u) * 25);
-    }
+  .homephoto {
+    top: calc(var(--u) * -157); /* TAAS/BABA (NEGATIVE = PATAAS) */
+    left: -15px; /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
+  }
 }
 
-/* 5. STANDARD PHONE (376px hanggang 480px) */
-@media screen and (375px < width <= 480px){
+/* STANDARD PHONE (376px hanggang 480px) */
+@media screen and (375px < width <= 480px) {
+  :root {
+    --u: calc(100vw / 480);
+  }
 
-    :root{ --u: calc(100vw / 480); }
-
-    section,
-    .hero{ min-height: 0; }
-
-    section{ height: 100vw; }
-
-    .hero{ height: calc(var(--u) * 534); }      /* TAAS NG HERO */
-
-    .photo-wrap{ justify-content: center; }     /* PAGITNA NG PHOTO */
-
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section{
-        padding: calc(var(--u) * 51) 5%;
-    }
-
-    .logo{ padding: 10%; }
-
-    .nameonly{
-        font-size: calc(var(--u) * 40);
-        top: calc(var(--u) * 30);
-    }
-
-    .homephoto{
-      top: calc(var(--u) * -150);              /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS) */
-        left: -15px;                                /* KALIWA/KANAN. NEGATIVE = PAKALIWA, POSITIVE = PAKANAN */
-        right: auto;                            /* TINANGGAL ANG right, ITO ANG PUMIPIGIL SA PAGGITNA */
-        width: auto;
-        height: calc(var(--u) * 613);           /* LAKI NG PHOTO */
-        max-width: none;
-        margin: 0;
-    }
-
-    .contactbutt a.contact{
-        top: calc(var(--u) * 90);
-        padding: calc(var(--u) * 8) calc(var(--u) * 25);
-    }
+  .homephoto {
+    top: calc(var(--u) * -150); /* TAAS/BABA (NEGATIVE = PATAAS) */
+    left: -15px; /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
+  }
 }
 
+/* SMALL PHONE (375px pababa) */
+@media screen and (width <= 375px) {
+  :root {
+    --u: calc(100vw / 375);
+  }
 
-/* 6. SMALL PHONE (375px pababa) */
-@media screen and (width <= 375px){
+  .homephoto {
+    top: calc(var(--u) * -150); /* TAAS/BABA (NEGATIVE = PATAAS) */
+    left: -50px; /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
+  }
+}
 
-    :root{ --u: calc(100vw / 375); }
+.card-number {
+  font-size: calc(var(--card-num, 40px) * 1.2);
+}
+/*suprise reveal */
 
-    section,
-    .hero{ min-height: 0; }
+/* SCROLL REVEAL EFFECT */
+.reveal {
+  opacity: 0;
+}
 
-    section{ height: 100vw; }
+.reveal.show {
+  opacity: 1;
+  animation: revealUp 0.9s ease backwards;
+}
 
-    .hero{ height: calc(var(--u) * 534); }      /* TAAS NG HERO */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
 
-    .photo-wrap{ justify-content: center; }     /* PAGITNA NG PHOTO */
+/* isa-isang labas ng cards */
+.about-card:nth-child(2).show,
+.contact-buttons a:nth-child(2).show {
+  animation-delay: 0.15s;
+}
+.about-card:nth-child(3).show,
+.contact-buttons a:nth-child(3).show {
+  animation-delay: 0.3s;
+}
+.contact-buttons a:nth-child(4).show {
+  animation-delay: 0.45s;
+}
 
-    .hero,
-    .about,
-    .credential,
-    .credentials,
-    .contact-section{
-        padding: calc(var(--u) * 51) 5%;
-    }
+/* para sa mga ayaw ng animation */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    animation: none;
+  }
 
-    .logo{ padding: 10%; }
+  html {
+    scroll-snap-type: y proximity;
+  }
+  section {
+    scroll-snap-align: start;
+  }
+}
 
-    .nameonly{
-        font-size: calc(var(--u) * 40);
-        top: calc(var(--u) * 30);
-    }
+.card-number {
+  font-size: calc(var(--card-num, 40px) * 1.2);
+}
+/*suprise reveal */
 
-    .homephoto{
-      top: calc(var(--u) * -150);              /* TAAS/BABA NG PHOTO (NEGATIVE = PATAAS) */
-        left: -50px;                                /* KALIWA/KANAN. NEGATIVE = PAKALIWA, POSITIVE = PAKANAN */
-        right: auto;                            /* TINANGGAL ANG right, ITO ANG PUMIPIGIL SA PAGGITNA */
-        width: auto;
-        height: calc(var(--u) * 613);           /* LAKI NG PHOTO */
-        max-width: none;
-        margin: 0;
-    }
+/* SCROLL REVEAL EFFECT */
+.reveal {
+  opacity: 0;
+}
 
-    .contactbutt a.contact{
-        top: calc(var(--u) * 90);
-        padding: calc(var(--u) * 8) calc(var(--u) * 25);
-    }
+.reveal.show {
+  opacity: 1;
+  animation: revealUp 0.9s ease backwards;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* isa-isang labas ng cards */
+.about-card:nth-child(2).show,
+.contact-buttons a:nth-child(2).show {
+  animation-delay: 0.15s;
+}
+.about-card:nth-child(3).show,
+.contact-buttons a:nth-child(3).show {
+  animation-delay: 0.3s;
+}
+.contact-buttons a:nth-child(4).show {
+  animation-delay: 0.45s;
+}
+
+/* para sa mga ayaw ng animation */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    animation: none;
+  }
+
+  html {
+    scroll-snap-type: y proximity;
+  }
+  section {
+    scroll-snap-align: start;
+  }
+}
+
+.card-number {
+  font-size: calc(var(--card-num, 40px) * 1.2);
+}
+/*suprise reveal */
+
+/* SCROLL REVEAL EFFECT */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.show {
+  opacity: 1;
+  animation: revealUp 0.9s ease backwards;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* isa-isang labas ng cards */
+.about-card:nth-child(2).show,
+.contact-buttons a:nth-child(2).show {
+  animation-delay: 0.15s;
+}
+.about-card:nth-child(3).show,
+.contact-buttons a:nth-child(3).show {
+  animation-delay: 0.3s;
+}
+.contact-buttons a:nth-child(4).show {
+  animation-delay: 0.45s;
+}
+
+/* para sa mga ayaw ng animation */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    animation: none;
+  }
+
+  html {
+    scroll-snap-type: y proximity;
+  }
+  section {
+    scroll-snap-align: start;
+  }
 }

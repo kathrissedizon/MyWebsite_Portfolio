@@ -2,6 +2,7 @@
 console.log("JS linked");
 
 document.addEventListener("DOMContentLoaded", function () {
+
     const topbar = document.querySelector(".topbar");
     const menu = document.querySelector(".menu");
 
@@ -9,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const burger = document.createElement("button");
     burger.className = "burger";
     burger.innerHTML = "<span></span><span></span><span></span><span></span>";
+
     topbar.insertBefore(burger, menu);
 
     // buksan o isara kapag pinindot
@@ -17,31 +19,48 @@ document.addEventListener("DOMContentLoaded", function () {
         burger.classList.toggle("active");
     };
 
-    // PHOTO SWIPE
-    let photos = document.querySelectorAll(".slider img");
-    let current = 0;
-    let startX = 0;
+}); // ITO ANG KULANG MO
 
-    const slider = document.querySelector(".slider");
 
-    slider.addEventListener("touchstart", function(e) {
-        startX = e.touches[0].clientX;
+// CREDENTIALS SLIDER
+function slideCredentials(direction) {
+
+    const slider = document.getElementById("credentialsSlider");
+    const card = slider.querySelector(".credential-card");
+
+    const gap = 25;
+    const scrollAmount = card.offsetWidth + gap;
+
+    slider.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth"
     });
 
-    slider.addEventListener("touchend", function(e) {
-        let endX = e.changedTouches[0].clientX;
+}
 
-        if (startX > endX) {
-            current++;
-        } else {
-            current--;
+// slow reveal
+
+document.addEventListener("DOMContentLoaded", () => {
+  // lahat ng gusto mong may effect
+  const targets = document.querySelectorAll(
+    ".about-heading, .about-intro-card, .about-card, " +
+    ".credentials-heading, .slider-container, " +
+    ".contact-container h1, .contact-container p, .contact-buttons a"
+  );
+
+  targets.forEach((el) => el.classList.add("reveal"));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target); // isang beses lang mag-play
         }
+      });
+    },
+    { threshold: 0.2 }
+  );
 
-        if (current >= photos.length) current = 0;
-        if (current < 0) current = photos.length - 1;
-
-        photos.forEach(photo => photo.classList.remove("active"));
-        photos[current].classList.add("active");
-    });
-
+  targets.forEach((el) => observer.observe(el));
 });

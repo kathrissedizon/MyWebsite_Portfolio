@@ -1,71 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=League+Gothic&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="myweb.css" />
+
     <title>My Portfolio</title>
 
-<!--link ng css for designs-->
-<link rel="stylesheet" href="myweb.css">
-<!--link ng js for functions -->
-<script src="myweb.js"></script>
+    <!--link ng css for designs-->
+    <link rel="stylesheet" href="myweb.css" />
+    <!--link ng js for functions -->
+    <script src="myweb.js"></script>
+  </head>
 
-</head>
-
-<body>
-    
+  <body>
     <div class="topbar">
-        <div class="logo"> My Portfolio </div>
-        <nav class="menu">
-            <a href="#home">Home</a>
-            <a href="#aboutme">About Me</a>
-            <a href="#credentials">Credentials</a>
-                                   
-        </nav>
+      <div class="logo">My Portfolio</div>
+      <nav class="menu">
+        <a href="#home">Home</a>
+        <a href="#aboutme">About Me</a>
+        <a href="#credentials">Credentials</a>
+      </nav>
     </div>
 
-
-<!--*dividing sections as user scrolls on my feed*/-->
+    <!--*dividing sections as user scrolls on my feed*/-->
 
     <section class="hero" id="home">
-            <h1 class="nickname">Gege</h1>
-         
-             <div class="namegroup">
-            <h2 class="nameonly"> Kathrisse <br> Dizon</h2>
-            <div class="contactbutt">
+      <h1 class="nickname">Gege</h1>
 
-                <a href="#contactsec" class="contact">Contact</a>
-            </div>
+      <div class="namegroup">
+        <h2 class="nameonly">
+          Kathrisse <br />
+          Dizon
+        </h2>
+        <div class="contactbutt">
+          <a href="#contactsec" class="contact">Contact</a>
+        </div>
+      </div>
+
+      <center>
+        <img class="homephoto" src="gegeusagi.png" alt="kathrisse" />
+      </center>
+    </section>
+
+    <section class="about" id="aboutme">
+      <div class="about-container">
+        <div class="about-heading">
+          <h1>About Me</h1>
+          <p>
+            Hello! I'm Kathrisse Mediana Dizon, an Information Technology
+            student who loves to foster an innovative mind through exploring in
+            the world of technology.
+          </p>
         </div>
 
-        <center> 
-        <img class="homephoto" src="gegeusagi.png" alt="kathrisse"  > 
-        </center>
+        <div class="about-cards">
+          <div class="about-card">
+            <span class="card-number">01</span>
+            <h2>CLEVER</h2>
+            <p>
+              I attain the attitude of having a logical and strategic mind when
+              it comes to problem solving. I can work under pressure and capable
+              of thinking in critical ways to mitigate issues.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <span class="card-number"> 02</span>
+            <h2>VISIONARY</h2>
+            <p>
+              I am a creative and artistic individual, directing every
+              possibilities into an image of masterpiece when it comes to the
+              quality of my work.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <span class="card-number">03</span>
+            <h2>DYNAMIC</h2>
+            <p>
+              I stay composed and professional while adapting to any kind of
+              workplace. My priority is the safety and encouragement of my team,
+              because I believe people give their best when they feel supported
+              and heard. I value what my team thinks, not just the results we
+              achieve, since trust and open communication are the greatest
+              factors in lasting success.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
-
-    <section class="about" id="aboutme"></section>
-    
-    <p> Get to know more about the Creator</p>
-
 
     <section class="credential" id="credentials">
-        <div class="slider">
-            <img src="photo1.jpg" class="active">
-                <img src="photo2.jpg">
-                <img src="photo3.jpg">
-    </div>
+      <div class="credentials-container">
+        <div class="credentials-heading">
+          <h1>My Credentials</h1>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-group">
+            <h2>Cavite State University</h2>
+            <ul>
+              <li>CVSU – NSTP CWTS Leadership Awardee</li>
+            </ul>
+          </div>
+
+          <div class="cred-group">
+            <h2>Paliparan II Integrated High School (SHS)</h2>
+            <ul>
+              <li>
+                Division Federated Barkada Kontra Droga (BKD) – Secretary of
+                Dasmariñas
+              </li>
+              <li>
+                2 Term Barkada Kontra Droga President <span>(2024, 2025)</span>
+              </li>
+              <li>
+                2 Term 3rd Placer, Division STEMAzing Research Defense
+                <span>(2024, 2025)</span>
+              </li>
+              <li>STEMAzing Participant <span>(2023)</span></li>
+              <li>2025 Best in Capstone</li>
+              <li>2025 Best in Research</li>
+              <li>2025 Most Innovative Research</li>
+              <li>2025 Best Poster for Research</li>
+              <li>2 Term DSPC TV Broadcaster (English)</li>
+              <li>Senior Editorial Cartoonist</li>
+              <li>Radio Broadcaster (Filipino/English)</li>
+              <li>Column Writer (English/Filipino)</li>
+            </ul>
+          </div>
+
+          <div class="cred-group">
+            <h2>Special Skills</h2>
+            <ul class="skills">
+              <li>Critical Thinking</li>
+              <li>Leadership</li>
+              <li>Public Speaking</li>
+              <li>Communication Skills</li>
+              <li>Hosting</li>
+              <li>Writing and Organizing Paperworks</li>
+              <li>Time Management</li>
+              <li>Working in Data Entry</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- (certificates) -->
+
+        <div class="slider-container">
+          <button class="slide-btn prev" onclick="slideCredentials(-1)">
+            &#10094;
+          </button>
+
+          <div class="credentials-slider" id="credentialsSlider">
+            <div class="credential-card">
+              <img src="hosting.png" alt="Certificate 1" />
+            </div>
+
+            <div class="credential-card">
+              <img src="photo2.jpg" alt="Certificate 2" />
+            </div>
+
+            <div class="credential-card">
+              <img src="photo3.jpg" alt="Certificate 3" />
+            </div>
+
+            <div class="credential-card">
+              <img src="photo4.jpg" alt="Certificate 4" />
+            </div>
+
+            <div class="credential-card">
+              <img src="photo4.jpg" alt="Certificate 5" />
+            </div>
+
+            <div class="credential-card">
+              <img src="photo4.jpg" alt="Certificate 6" />
+            </div>
+          </div>
+
+          <button class="slide-btn next" onclick="slideCredentials(1)">
+            &#10095;
+          </button>
+        </div>
+      </div>
     </section>
 
-    <section class="contact-section" id="contactsec"></section>
+    <section class="contact-section" id="contactsec">
+      <div class="contact-container">
+        <h1>Connect With Me</h1>
+        <p>Find me on these platforms!</p>
 
+        <div class="contact-buttons">
+          <a href="https://www.facebook.com/kathrissedizon9/" target="_blank">
+            <img src="fblogo.png" alt="Facebook" />
+          </a>
 
-   
-<!--*picture ko*/-->
+          <a
+            href="https://ph.linkedin.com/in/kathrisse-dizon-59a02b145"
+            target="_blank"
+          >
+            <img src="linkedinlogo.png" alt="LinkedIn" />
+          </a>
 
+          <a href="https://github.com/kathrissedizon" target="_blank">
+            <img src="githublogo.png" alt="GitHub" />
+          </a>
 
-</body>
- <footer class="bottom">
-        Footer Area
-    </footer>
+          <a href="mailto:kathrissedizon3@gmail.com">
+            <img src="gmaillogo.jpg" alt="Gmail" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!--*picture ko*/-->
+  </body>
+  <footer class="bottom"></footer>
 </html>
