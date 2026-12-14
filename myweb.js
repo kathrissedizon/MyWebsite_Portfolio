@@ -41,7 +41,7 @@ function slideCredentials(direction) {
 // slow reveal
 
 document.addEventListener("DOMContentLoaded", () => {
-  // lahat ng gusto mong may effect
+  // lahat ngmay effect
   const targets = document.querySelectorAll(
     ".about-heading, .about-intro-card, .about-card, " +
     ".credentials-heading, .slider-container, " +

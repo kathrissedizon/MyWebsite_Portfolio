@@ -1,19 +1,17 @@
 /* =====================================================
-   MYWEB.CSS  (CLEAN VERSION NG CODE Q)
+   MYWEB.CSS  (CLEAN VERSION NG CODE KO)
 
    LAMAN:
    1. BASE + FONTS
    2. TOPBAR / MENU
-   3. HOME (HERO)            <- may BACKGROUND na pwede palitan
-   4. ABOUT ME               <- may BACKGROUND na pwede palitan
-   5. CREDENTIALS            <- may BACKGROUND na pwede palitan
-   6. CONTACT                <- may BACKGROUND na pwede palitan
+   3. HOME (HERO)            
+   4. ABOUT ME               
+   5. CREDENTIALS            
+   6. CONTACT                
    7. FOOTER
    8. SCROLL EFFECT + SNAP
    9. RESPONSIVE (Desktop / iPad / Phones)
 
-   TIP: hanapin mo ang ">>> PALITAN BG <<<" para mabilis
-   makita kung saan papalitan ang background.
    ===================================================== */
 
 :root {
@@ -29,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity; /* SNAP: dahan-dahang humihila sa susunod na section */
+  scroll-snap-type: y proximity; /* snap effect para humila sa susunod na section */
   min-width: 320px;
 }
 
@@ -69,7 +67,7 @@ img {
 .about-card h2,
 .card-number {
   font-family: "League Gothic", Impact, "Arial Narrow", sans-serif;
-  font-weight: 400; /* League Gothic ay isang weight lang, iwas fake bold */
+  font-weight: 400; 
   letter-spacing: 0.04em;
 }
 
@@ -169,7 +167,7 @@ section {
   overflow-x: clip;
   overflow-y: visible;
 
-  /* >>> PALITAN BG <<< (HOME) */
+
   background-image: url("tokyoherobg1.jpg");
   background-size: cover;
   background-position: center;
@@ -249,11 +247,10 @@ section {
    4. ABOUT ME
    ===================================================== */
 .about {
-  /* >>> PALITAN BG <<< (ABOUT ME) */
+
   background-color: #160b02;
   background-image: url("glass.jpe");
-  /* gusto mo ng picture? tanggalin ang // sa baba at ilagay ang filename:
-    background-image: url("building.jpg"); */
+ 
 }
 
 .about-container {
@@ -349,11 +346,10 @@ section {
    5. CREDENTIALS
    ===================================================== */
 .credential {
-  /* >>> PALITAN BG <<< (CREDENTIALS) */
+ 
   background-color: #160b02;
   background-image: url("glass.jpe");
-  /* gusto mo ng picture? tanggalin ang // sa baba at ilagay ang filename:
-    background-image: url("building.jpg"); */
+ 
 }
 
 .credentials-container {
@@ -448,7 +444,7 @@ section {
 
 /* CREDENTIAL CARD (PLAIN) */
 .cred-card {
-  background: rgba(0, 0, 0, 0.85); /* >>> PALITAN BG NG CARD <<< */
+  background: rgba(0, 0, 0, 0.85); 
   border: 1px solid #fff7ae;
   border-radius: 20px;
   padding: 40px 35px;
@@ -714,7 +710,7 @@ section {
 
   .homephoto {
     position: relative;
-    width: calc(var(--u) * 800); /* LAKI NG PHOTO */
+    width: calc(var(--u) * 800); /* LAKI NG PHOTO KOO*/
     top: calc(var(--u) * -200); /* TAAS/BABA (NEGATIVE = PATAAS) */
     left: 0; /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
     max-width: 90vh; /* PINAKAMALAKING LAPAD */
@@ -734,7 +730,7 @@ section {
 @media screen and (1280px <= width <= 1500px) {
   .homephoto {
     width: calc(var(--u) * 1000);
-  } /* LAKI NG PHOTO SA 1280-1500px */
+  }
 }
 
 /* ---------- 2. iPAD (700px hanggang 1279px) ---------- */
@@ -796,7 +792,7 @@ section {
 @media screen and (width < 700px) {
   .hero {
     min-height: 0;
-    height: calc(var(--u) * 534); /* TAAS NG HERO */
+    height: calc(var(--u) * 534);
     padding: calc(var(--u) * 51) 5%;
   }
 
@@ -880,7 +876,7 @@ section {
   }
 
   .homephoto {
-    top: calc(var(--u) * -157); /* TAAS/BABA (NEGATIVE = PATAAS) */
+    top: calc(var(--u) * -157);
     left: -15px; /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
   }
 }
@@ -892,7 +888,7 @@ section {
   }
 
   .homephoto {
-    top: calc(var(--u) * -150); /* TAAS/BABA (NEGATIVE = PATAAS) */
+    top: calc(var(--u) * -150); 
     left: -15px; /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
   }
 }
@@ -904,8 +900,8 @@ section {
   }
 
   .homephoto {
-    top: calc(var(--u) * -150); /* TAAS/BABA (NEGATIVE = PATAAS) */
-    left: -50px; /* KALIWA/KANAN (NEGATIVE = PAKALIWA) */
+    top: calc(var(--u) * -150); 
+    left: -50px;
   }
 }
 
@@ -913,7 +909,6 @@ section {
   font-size: calc(var(--card-num, 40px) * 1.2);
 }
 /*suprise reveal */
-
 /* SCROLL REVEAL EFFECT */
 .reveal {
   opacity: 0;
